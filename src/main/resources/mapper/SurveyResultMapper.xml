@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.running.mapper.SurveyResultMapper">
+    
+    <select id="selectSurveyListWithUsername" resultType="com.campus.running.entity.SurveyResult">
+        SELECT s.*, u.username
+        FROM survey_results s
+        LEFT JOIN users u ON s.user_id = u.id
+        <where>
+            <if test="minSatisfaction != null">
+                AND s.satisfaction &gt;= #{minSatisfaction}
+            </if>
+            <if test="maxSatisfaction != null">
+                AND s.satisfaction &lt;= #{maxSatisfaction}
+            </if>
+        </where>
+        ORDER BY s.created_at DESC
+    </select>
+</mapper>
